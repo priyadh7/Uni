@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tech Fest 2025 - Event Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>   
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad390);
+      color: #333;
+    }
+    header {
+      background: #222;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header img {
+      height: 40px;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .banner {
+      background: url("https://picsum.photos/1200/400") center/cover no-repeat;
+      height: 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+      margin-top: 60px;
+    }
+
+    .banner h1 {
+      font-size: 3rem;
+      background: rgba(0,0,0,0.5);
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      margin-top: 20px;
+    }
+
+    fieldset {
+      border: 2px solid #666;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+    }
+
+    legend {
+      font-weight: bold;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, select, textarea, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .form-actions {
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="submit"], input[type="reset"], button {
+      background: #222;
+      color: white;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover, input[type="reset"]:hover, button:hover {
+      background: #444;
+    }
+
+    .utilities {
+      margin-top: 20px;
+    }
+
+    .util-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      padding: 20px;
+      margin: 15px 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      background: #222;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <img src="https://picsum.photos/80" alt="Logo">
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#register">Register</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="banner" id="home">
+    <h1>Tech Fest 2025 🎉</h1>
+  </section>
+
+  <main class="container" id="register">
+    <h2>Online Registration</h2>
+    <form action="/serverlogic" method="post">
+      <fieldset>
+        <legend>Personal Information</legend>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob" required>
+
+        <label for="linkedin">LinkedIn (URL)</label>
+        <input type="url" id="linkedin" name="linkedin">
+
+        <label for="search">Search Interest</label>
+        <input type="search" id="search" name="search">
+      </fieldset>
+
+      <fieldset>
+        <legend>Event Details</legend>
+        <label>Choose Event Type</label>
+        <input type="radio" name="eventType" value="coding" required> Coding
+        <input type="radio" name="eventType" value="robotics"> Robotics
+
+        <label>Preferences</label>
+        <input type="checkbox" name="pref" value="workshop"> Workshop
+        <input type="checkbox" name="pref" value="seminar"> Seminar
+        <input type="checkbox" name="pref" value="hackathon"> Hackathon
+        <input type="checkbox" name="pref" value="gaming"> Gaming
+
+        <label for="dept">Select Department</label>
+        <select id="dept" name="dept">
+          <option value="">-- Select Department --</option>
+          <option value="cse">CSE</option>
+          <option value="ece">ECE</option>
+          <option value="mech">Mechanical</option>
+          <option value="civil">Civil</option>
+          <option value="bio">Biotech</option>
+        </select>
+
+        <label for="photo">Upload Photo</label>
+        <input type="file" id="photo" name="photo" accept="image/*">
+
+        <label for="message">Why do you want to join?</label>
+        <textarea id="message" name="message" rows="3"></textarea>
+
+        <label for="progress">Form completion progress</label>
+        <progress id="progress" value="0" max="100">0%</progress>
+
+        <div class="form-actions">
+          <input type="submit" value="Submit Registration">
+          <input type="reset" value="Reset Form">
+        </div>
+      </fieldset>
+
+      <!-- ===== Utilities ===== -->
+      <section class="utilities container">
+        <h3>Utilities</h3>
+
+        <div class="util-card">
+          <h4>BMI Calculator (Plain JavaScript)</h4>
+          <label for="height">Height (cm)</label>
+          <input id="height" name="height" type="number" min="10" placeholder="cm">
+          <label for="weight">Weight (kg)</label>
+          <input id="weight" name="weight" type="number" min="1" placeholder="kg">
+          <button type="button" id="calcBmi">Calculate BMI</button>
+          <p id="bmiResult">BMI: —</p>
+        </div>
+
+        <div class="util-card">
+          <h4>Currency Converter (jQuery)</h4>
+          <label for="amount">Amount</label>
+          <input id="amount" name="amount" type="number" min="0" step="any" placeholder="0">
+
+          <label for="fromCurr">From</label>
+          <select id="fromCurr" name="fromCurr">
+            <option value="INR">INR</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+          </select>
+
+          <label for="toCurr">To</label>
+          <select id="toCurr" name="toCurr">
+            <option value="USD">USD</option>
+            <option value="INR">INR</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+          </select>
+
+          <button type="button" id="convertBtn">Convert</button>
+          <button type="button" id="swapBtn">Swap</button>
+          <p id="convResult">Converted: —</p>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer id="contact">
+    <p>Organized by Department of Computer Science — Tech Fest 2025</p>
+  </footer>
+
+  <!-- ===== JavaScript ===== -->
+  <script>
+    // BMI Calculator
+    document.getElementById("calcBmi").addEventListener("click", function () {
+      let h = parseFloat(document.getElementById("height").value);
+      let w = parseFloat(document.getElementById("weight").value);
+
+      if (isNaN(h) || isNaN(w) || h <= 0 || w <= 0) {
+        alert("Please enter valid height and weight.");
+        return;
+      }
+
+      let bmi = w / Math.pow(h / 100, 2);
+      let resultText = "BMI: " + bmi.toFixed(2);
+
+      if (bmi < 18.5) resultText += " (Underweight)";
+      else if (bmi < 24.9) resultText += " (Normal)";
+      else if (bmi < 29.9) resultText += " (Overweight)";
+      else resultText += " (Obese)";
+
+      document.getElementById("bmiResult").innerText = resultText;
+    });
+
+    // Currency Converter (jQuery)
+    $(document).ready(function () {
+      let rates = { "INR": 1, "USD": 80, "EUR": 90, "GBP": 100 };
+
+      $("#convertBtn").click(function () {
+        let amt = parseFloat($("#amount").val());
+        let from = $("#fromCurr").val();
+        let to = $("#toCurr").val();
+
+        if (isNaN(amt) || amt <= 0) {
+          alert("Enter a valid amount.");
+          return;
+        }
+
+        let result = (amt * rates[to]) / rates[from];
+        $("#convResult").text("Converted: " + result.toFixed(2) + " " + to);
+      });
+
+      $("#swapBtn").click(function () {
+        let from = $("#fromCurr").val();
+        let to = $("#toCurr").val();
+        $("#fromCurr").val(to);
+        $("#toCurr").val(from);
+      });
+    });
+
+    // Form Progress
+    const form = document.querySelector("form");
+    const progress = document.getElementById("progress");
+
+    form.addEventListener("input", function () {
+      let inputs = form.querySelectorAll("input, select, textarea");
+      let filled = 0;
+
+      inputs.forEach(el => {
+        if ((el.type === "checkbox" || el.type === "radio") ? el.checked : el.value.trim() !== "") {
+          filled++;
+        }
+      });
+
+      let percent = Math.round((filled / inputs.length) * 100);
+      progress.value = percent;
+      progress.innerText = percent + "%";
+    });
+  </script>
+</body>
+</html>
